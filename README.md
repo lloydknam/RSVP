@@ -5,4 +5,4 @@
 
 아래 링크에서 참석 여부를 신청합니다. 신청하려면 GitHub 로그인이 필요하며, 신청 내용은 공개 이슈로 등록됩니다.
 
-https://github.com/lloydknam/rsvp/issues/new?template=rsvp.yml
+https://github.com/lloydknam/RSVP/issues/new?template=rsvp.yml
