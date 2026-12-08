@@ -51,12 +51,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
 
   <section class="card">
     <h2>참석 신청</h2>
-    <p class="sub">이름과 소속을 적고 참석 신청을 눌러 주세요.</p>
+    <p class="sub">이름과 소속 과를 적고 참석 신청을 눌러 주세요.</p>
     <form id="f" novalidate>
       <label for="name">이름 <span class="req">*</span></label>
       <input type="text" id="name" maxlength="30" autocomplete="name" required>
-      <label for="org">소속</label>
-      <input type="text" id="org" maxlength="60" autocomplete="organization" placeholder="예: 사회예산심의관실">
+      <label for="org">소속 과</label>
+      <input type="text" id="org" maxlength="60" autocomplete="organization" placeholder="예: 예산정책과, 고용노동예산과">
       <button type="submit" id="btn">참석 신청</button>
       <div class="msg" id="msg" role="status"></div>
     </form>
