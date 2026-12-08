@@ -18,27 +18,26 @@ main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
 .info .date{font-size:20px;font-weight:800;color:var(--green)}
 .info .place{color:var(--muted);font-size:15px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin-top:16px;box-shadow:0 2px 10px rgba(60,40,20,.06)}
-h1{font-size:20px;margin:0 0 4px}
-.sub{color:var(--muted);font-size:14px;margin:0 0 6px}
-label.f{display:block;font-weight:700;font-size:15px;margin:18px 0 7px}
+h2{font-size:19px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0}
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 7px}
 .req{color:var(--orange)}
-input[type=text]{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
-input[type=text]:focus{outline:2px solid var(--green);outline-offset:1px;border-color:transparent}
-.radios{display:flex;gap:10px}
-.radios label{flex:1;position:relative}
-.radios input{position:absolute;opacity:0;pointer-events:none}
-.radios span{display:block;text-align:center;padding:13px;border:1.5px solid var(--line);border-radius:11px;font-weight:700;cursor:pointer;background:#fff}
-.radios input:checked+span{border-color:var(--green);background:var(--green);color:#fff}
-.radios input:focus-visible+span{outline:2px solid var(--orange);outline-offset:2px}
-.hp{position:absolute;left:-9999px}
-button{margin-top:22px;width:100%;padding:15px;border:0;border-radius:12px;background:var(--orange);color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+input:focus{outline:2px solid var(--green);outline-offset:1px;border-color:transparent}
+button{margin-top:20px;width:100%;padding:15px;border:0;border-radius:12px;background:var(--orange);color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
 button:disabled{opacity:.55;cursor:default}
 .msg{margin-top:12px;font-size:14px;min-height:20px;text-align:center}
-.err{color:#b03a1f}
-.done{text-align:center;padding:16px 4px}
-.done .big{font-size:40px}
-.done h2{margin:6px 0 8px;font-size:20px}
-.done p{margin:0;color:var(--muted)}
+.msg.ok{color:var(--green);font-weight:700}
+.msg.err{color:#b03a1f}
+.listhead{display:flex;justify-content:space-between;align-items:baseline}
+.count{font-size:15px;color:var(--green);font-weight:800}
+ol{list-style:none;margin:14px 0 0;padding:0}
+li{display:flex;gap:10px;align-items:baseline;padding:10px 2px;border-top:1px solid var(--line);font-size:15px}
+li .no{width:28px;flex:none;color:var(--muted);font-size:13px;text-align:right}
+li .nm{font-weight:700}
+li .og{color:var(--muted);font-size:14px}
+li.new{background:#fff4e8}
+.empty{color:var(--muted);font-size:14px;padding:14px 0 2px;text-align:center}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
 </style>
 </head>
@@ -50,83 +49,80 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
     <div class="place">5동 5층 대회의실 · 기획예산처 예산실</div>
   </div>
 
-  <div class="card" id="card">
-    <h1>참석 신청</h1>
-    <p class="sub">이름과 참석 여부를 알려주세요.</p>
+  <section class="card">
+    <h2>참석 신청</h2>
+    <p class="sub">이름과 소속을 적고 참석 신청을 눌러 주세요.</p>
     <form id="f" novalidate>
-      <label class="f" for="name">이름 <span class="req">*</span></label>
-      <input type="text" id="name" name="이름" maxlength="30" autocomplete="name" required>
-
-      <label class="f" for="org">소속 / 부서</label>
-      <input type="text" id="org" name="소속" maxlength="60" autocomplete="organization">
-
-      <label class="f">참석 여부 <span class="req">*</span></label>
-      <div class="radios" role="radiogroup">
-        <label><input type="radio" name="참석여부" value="참석" required><span>참석</span></label>
-        <label><input type="radio" name="참석여부" value="불참"><span>불참</span></label>
-      </div>
-
-      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-      <button type="submit" id="btn">신청하기</button>
+      <label for="name">이름 <span class="req">*</span></label>
+      <input type="text" id="name" maxlength="30" autocomplete="name" required>
+      <label for="org">소속</label>
+      <input type="text" id="org" maxlength="60" autocomplete="organization" placeholder="예: 사회예산심의관실">
+      <button type="submit" id="btn">참석 신청</button>
       <div class="msg" id="msg" role="status"></div>
     </form>
-  </div>
+  </section>
+
+  <section class="card">
+    <div class="listhead"><h2>참석 신청자</h2><span class="count" id="count"></span></div>
+    <ol id="list"></ol>
+    <div class="empty" id="empty">불러오는 중…</div>
+  </section>
 
   <footer>문의: 기획예산처 예산실</footer>
 </main>
 <script>
-const ENDPOINT = 'https://formsubmit.co/ajax/lloydnam@gmail.com';
-const form = document.getElementById('f');
-const msg = document.getElementById('msg');
-const btn = document.getElementById('btn');
-const card = document.getElementById('card');
+const API = 'APPS_SCRIPT_URL';
+const $ = id => document.getElementById(id);
+const form = $('f'), btn = $('btn'), msg = $('msg');
 
-function showDone(name, attend){
-  card.innerHTML = '';
-  const d = document.createElement('div'); d.className = 'done';
-  const big = document.createElement('div'); big.className = 'big'; big.textContent = attend === '참석' ? '🍋' : '🙏';
-  const h = document.createElement('h2');
-  h.textContent = attend === '참석' ? name + '님, 신청 완료!' : name + '님, 회신 감사합니다';
-  const p = document.createElement('p');
-  p.textContent = attend === '참석' ? '12월 10일(목) 14:00, 5동 5층 대회의실에서 뵙겠습니다.' : '다음 기회에 뵙겠습니다.';
-  d.append(big, h, p); card.append(d);
+function render(list, highlight) {
+  const ol = $('list'); ol.innerHTML = '';
+  list.forEach((r, i) => {
+    const li = document.createElement('li');
+    if (highlight && r.name === highlight.name && r.org === highlight.org) li.className = 'new';
+    const no = document.createElement('span'); no.className = 'no'; no.textContent = i + 1;
+    const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r.name;
+    const og = document.createElement('span'); og.className = 'og'; og.textContent = r.org || '';
+    li.append(no, nm, og); ol.append(li);
+  });
+  $('count').textContent = list.length + '명';
+  $('empty').textContent = list.length ? '' : '아직 신청자가 없습니다. 첫 번째로 신청해 주세요!';
 }
 
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const name = form['이름'].value.trim();
-  const org = form['소속'].value.trim();
-  const attendEl = form.querySelector('input[name="참석여부"]:checked');
-  if (!name) { msg.textContent = '이름을 입력해 주세요.'; msg.className = 'msg err'; form['이름'].focus(); return; }
-  if (!attendEl) { msg.textContent = '참석 여부를 선택해 주세요.'; msg.className = 'msg err'; return; }
-  if (form._honey.value) return;
-  const attend = attendEl.value;
+async function call(params) {
+  const res = await fetch(API + '?' + new URLSearchParams(params));
+  if (!res.ok) throw new Error('http ' + res.status);
+  return res.json();
+}
 
-  btn.disabled = true; msg.textContent = '보내는 중…'; msg.className = 'msg';
+async function load() {
+  if (API.startsWith('APPS_')) { $('empty').textContent = '신청 접수 준비 중입니다.'; btn.disabled = true; return; }
   try {
-    const res = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        '이름': name, '소속': org || '-', '참석여부': attend,
-        '신청시각': new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }),
-        _subject: '[특강 RSVP] ' + attend + ' — ' + name + (org ? ' (' + org + ')' : ''),
-        _template: 'table', _captcha: 'false'
-      })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (res.ok && String(data.success) === 'true') {
-      showDone(name, attend);
-    } else {
-      throw new Error(data.message || 'fail');
-    }
+    const d = await call({ action: 'list', t: Date.now() });
+    if (d.ok) render(d.list || []); else throw new Error(d.error);
+  } catch (e) { $('empty').textContent = '목록을 불러오지 못했습니다. 새로고침해 주세요.'; }
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('name').value.trim(), org = $('org').value.trim();
+  if (!name) { msg.textContent = '이름을 입력해 주세요.'; msg.className = 'msg err'; $('name').focus(); return; }
+  btn.disabled = true; msg.textContent = '신청 중…'; msg.className = 'msg';
+  try {
+    const d = await call({ action: 'add', name, org });
+    if (!d.ok) throw new Error(d.error);
+    render(d.list || [], { name, org });
+    msg.textContent = d.duplicate ? '이미 신청되어 있습니다.' : name + '님, 참석 신청이 완료되었습니다!';
+    msg.className = 'msg ok';
+    form.reset();
   } catch (err) {
-    msg.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+    msg.textContent = '신청에 실패했습니다. 잠시 후 다시 시도해 주세요.';
     msg.className = 'msg err';
-    btn.disabled = false;
-  }
+  } finally { btn.disabled = false; }
 });
+
+load();
+setInterval(() => { if (!document.hidden) load(); }, 60000);
 </script>
 </body>
 </html>
