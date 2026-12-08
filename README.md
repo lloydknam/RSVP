@@ -3,6 +3,6 @@
 - 일시: 2026년 12월 10일(목) 14:00
 - 장소: 5동 5층 대회의실 (기획예산처 예산실)
 
-아래 링크에서 참석 여부를 신청합니다. 신청하려면 GitHub 로그인이 필요하며, 신청 내용은 공개 이슈로 등록됩니다.
+신청 페이지: https://lloydknam.github.io/RSVP/
 
-https://github.com/lloydknam/RSVP/issues/new?template=rsvp.yml
+로그인 없이 누구나 이름·소속·참석 여부를 제출할 수 있습니다. 제출 내용은 공개되지 않고 주최 측 메일로 전달됩니다.

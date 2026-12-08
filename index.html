@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>맛있는 보고서 특강 · 참석 신청</title>
+<meta name="description" content="기획예산처 예산실 특강 '맛있는 보고서를 만드는 여섯 가지 마법소스' 참석 신청 — 12월 10일(목) 14:00, 5동 5층 대회의실">
+<meta property="og:title" content="맛있는 보고서를 만드는 여섯 가지 마법소스 — 참석 신청">
+<meta property="og:description" content="12.10(목) 14:00 · 5동 5층 대회의실 · 기획예산처 예산실">
+<meta property="og:image" content="poster.jpg">
+<style>
+:root{--bg:#f6f1e8;--card:#fffdf9;--ink:#24302a;--muted:#6f766f;--green:#2f6b4f;--orange:#c8622a;--line:#e3dacb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+.poster{display:block;width:100%;border-radius:14px;box-shadow:0 6px 24px rgba(60,40,20,.15)}
+.info{margin:18px 0 6px;text-align:center}
+.info .date{font-size:20px;font-weight:800;color:var(--green)}
+.info .place{color:var(--muted);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin-top:16px;box-shadow:0 2px 10px rgba(60,40,20,.06)}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 6px}
+label.f{display:block;font-weight:700;font-size:15px;margin:18px 0 7px}
+.req{color:var(--orange)}
+input[type=text]{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+input[type=text]:focus{outline:2px solid var(--green);outline-offset:1px;border-color:transparent}
+.radios{display:flex;gap:10px}
+.radios label{flex:1;position:relative}
+.radios input{position:absolute;opacity:0;pointer-events:none}
+.radios span{display:block;text-align:center;padding:13px;border:1.5px solid var(--line);border-radius:11px;font-weight:700;cursor:pointer;background:#fff}
+.radios input:checked+span{border-color:var(--green);background:var(--green);color:#fff}
+.radios input:focus-visible+span{outline:2px solid var(--orange);outline-offset:2px}
+.hp{position:absolute;left:-9999px}
+button{margin-top:22px;width:100%;padding:15px;border:0;border-radius:12px;background:var(--orange);color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+.msg{margin-top:12px;font-size:14px;min-height:20px;text-align:center}
+.err{color:#b03a1f}
+.done{text-align:center;padding:16px 4px}
+.done .big{font-size:40px}
+.done h2{margin:6px 0 8px;font-size:20px}
+.done p{margin:0;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+  <img class="poster" src="poster.jpg" alt="맛있는 보고서를 만드는 여섯 가지 마법소스 특강 포스터">
+  <div class="info">
+    <div class="date">12월 10일(목) 14:00</div>
+    <div class="place">5동 5층 대회의실 · 기획예산처 예산실</div>
+  </div>
+
+  <div class="card" id="card">
+    <h1>참석 신청</h1>
+    <p class="sub">이름과 참석 여부를 알려주세요.</p>
+    <form id="f" novalidate>
+      <label class="f" for="name">이름 <span class="req">*</span></label>
+      <input type="text" id="name" name="이름" maxlength="30" autocomplete="name" required>
+
+      <label class="f" for="org">소속 / 부서</label>
+      <input type="text" id="org" name="소속" maxlength="60" autocomplete="organization">
+
+      <label class="f">참석 여부 <span class="req">*</span></label>
+      <div class="radios" role="radiogroup">
+        <label><input type="radio" name="참석여부" value="참석" required><span>참석</span></label>
+        <label><input type="radio" name="참석여부" value="불참"><span>불참</span></label>
+      </div>
+
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button type="submit" id="btn">신청하기</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+  </div>
+
+  <footer>문의: 기획예산처 예산실</footer>
+</main>
+<script>
+const ENDPOINT = 'https://formsubmit.co/ajax/lloydnam@gmail.com';
+const form = document.getElementById('f');
+const msg = document.getElementById('msg');
+const btn = document.getElementById('btn');
+const card = document.getElementById('card');
+
+function showDone(name, attend){
+  card.innerHTML = '';
+  const d = document.createElement('div'); d.className = 'done';
+  const big = document.createElement('div'); big.className = 'big'; big.textContent = attend === '참석' ? '🍋' : '🙏';
+  const h = document.createElement('h2');
+  h.textContent = attend === '참석' ? name + '님, 신청 완료!' : name + '님, 회신 감사합니다';
+  const p = document.createElement('p');
+  p.textContent = attend === '참석' ? '12월 10일(목) 14:00, 5동 5층 대회의실에서 뵙겠습니다.' : '다음 기회에 뵙겠습니다.';
+  d.append(big, h, p); card.append(d);
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = form['이름'].value.trim();
+  const org = form['소속'].value.trim();
+  const attendEl = form.querySelector('input[name="참석여부"]:checked');
+  if (!name) { msg.textContent = '이름을 입력해 주세요.'; msg.className = 'msg err'; form['이름'].focus(); return; }
+  if (!attendEl) { msg.textContent = '참석 여부를 선택해 주세요.'; msg.className = 'msg err'; return; }
+  if (form._honey.value) return;
+  const attend = attendEl.value;
+
+  btn.disabled = true; msg.textContent = '보내는 중…'; msg.className = 'msg';
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        '이름': name, '소속': org || '-', '참석여부': attend,
+        '신청시각': new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }),
+        _subject: '[특강 RSVP] ' + attend + ' — ' + name + (org ? ' (' + org + ')' : ''),
+        _template: 'table', _captcha: 'false'
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && String(data.success) === 'true') {
+      showDone(name, attend);
+    } else {
+      throw new Error(data.message || 'fail');
+    }
+  } catch (err) {
+    msg.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+    msg.className = 'msg err';
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
