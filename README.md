@@ -6,4 +6,9 @@
 신청 페이지: https://lloydknam.github.io/RSVP/
 
 로그인 없이 이름·소속을 적고 참석 신청을 누르면 아래 신청자 목록에 바로 표시됩니다.
-명단은 주최 측 구글 시트에 저장되며, `apps-script/Code.gs`가 신청 추가·목록 조회를 처리합니다.
+
+## 구조
+
+- `index.html` — 신청 페이지 (GitHub Pages)
+- `data/rsvp.json` — 신청 명단 (신청 1건 = 커밋 1개)
+- `apps-script/Code.gs` — 중계 서버. GitHub 토큰을 숨겨 두고 명단을 읽고 쓴다 (토큰은 Apps Script 스크립트 속성 `GITHUB_TOKEN`에만 보관)
