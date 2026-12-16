@@ -81,8 +81,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
 const API = 'https://script.google.com/macros/s/AKfycbwjjBmInJecjJznTRCx8xSHmqwV8--LIstkUv8UvS58_Luts000oFbE0uk6TYOkpz0/exec';
 const $ = id => document.getElementById(id);
 const form = $('f'), btn = $('btn'), msg = $('msg');
-const CAP = 20;
-let full = false;
 
 function render(list, highlight) {
   const ol = $('list'); ol.innerHTML = '';
@@ -96,9 +94,6 @@ function render(list, highlight) {
   });
   $('count').textContent = list.length + '명';
   $('empty').textContent = list.length ? '' : '아직 신청자가 없습니다. 첫 번째로 신청해 주세요!';
-  full = list.length >= CAP;
-  btn.disabled = full;
-  btn.textContent = full ? '신청 마감' : '참석 신청';
 }
 
 async function call(params) {
@@ -118,12 +113,10 @@ async function load() {
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const name = $('name').value.trim(), org = $('org').value.trim();
-  if (full) { msg.textContent = '선착순 20명이 마감되었습니다.'; msg.className = 'msg err'; return; }
   if (!name) { msg.textContent = '이름을 입력해 주세요.'; msg.className = 'msg err'; $('name').focus(); return; }
   btn.disabled = true; msg.textContent = '신청 중…'; msg.className = 'msg';
   try {
     const d = await call({ action: 'add', name, org });
-    if (!d.ok && d.error === 'full') { render(d.list || []); msg.textContent = '선착순 20명이 마감되었습니다.'; msg.className = 'msg err'; return; }
     if (!d.ok) throw new Error(d.error);
     render(d.list || [], { name, org });
     msg.textContent = d.duplicate ? '이미 신청되어 있습니다.' : name + '님, 참석 신청이 완료되었습니다!';
@@ -132,7 +125,7 @@ form.addEventListener('submit', async e => {
   } catch (err) {
     msg.textContent = '신청에 실패했습니다. 잠시 후 다시 시도해 주세요.';
     msg.className = 'msg err';
-  } finally { btn.disabled = full; }
+  } finally { btn.disabled = false; }
 });
 
 load();
