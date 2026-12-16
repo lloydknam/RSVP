@@ -1,5 +1,5 @@
 /**
- * 특강 RSVP 중계 서버 (Google Apps Script 웹 앱)
+ * 행사 RSVP 중계 서버 (Google Apps Script 웹 앱)
  * 명단은 GitHub 저장소 lloydknam/RSVP 의 data/rsvp.json 에 저장된다.
  * GitHub 토큰은 스크립트 속성 GITHUB_TOKEN 에만 보관 (페이지에는 노출되지 않음).
  *
