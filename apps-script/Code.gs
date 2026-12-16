@@ -9,7 +9,7 @@
 const REPO = 'lloydknam/RSVP';
 const FILE = 'data/rsvp.json';
 const BRANCH = 'main';
-const MAX_ROWS = 20; // 선착순 20명
+const MAX_ROWS = 500;
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
